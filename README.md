@@ -64,3 +64,11 @@ The app picks the file from `NODE_ENV` and the folder from `CONFIG_DIR` (default
 - `npm audit` reported **0 vulnerabilities**.
 - `npm outdated` shows newer major versions exist: dotenv 18.0.10 (current 16.6.1) and express 5.3.0 (current 4.22.3). Both are intentionally held back by the caret ranges. Moving to a new major version is a deliberate change that would bump this project's own version and needs testing first.
 - Security practices: commit the lock file, run `npm audit` before each release, keep `node_modules/` out of git, keep secrets and environment config out of the packaged artifact.
+
+## Testing and integrity verification (v1.1.0)
+
+- `npm test` runs the automated tests (`node --test test/`). `npm run build` runs the tests first and stops if any fail, so a broken build cannot be packaged.
+- The build creates `node-app/artifacts/packaging-demo-app-<version>.tgz` from `dist/`, and writes its SHA-256 checksum to `node-app/artifacts/SHA256SUMS.txt`.
+- Verify an artifact with `npm run verify`, or independently with `cd node-app/artifacts && shasum -a 256 -c SHA256SUMS.txt`. A modified artifact reports `FAILED`.
+- Evidence: `evidence/logs/test-run.txt`, `evidence/logs/build-v1.1.0.txt`, `evidence/logs/verify.txt`, `evidence/logs/shasum-check.txt`
+- Release history is in `CHANGELOG.md`; releases are tagged `v1.0.0` and `v1.1.0`.
