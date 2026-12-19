@@ -1,0 +1,4 @@
+packaging-demo-app@1.0.0 /Users/mac/software-packaging/node-app
+├── dotenv@16.6.1
+└── express@4.22.3
+

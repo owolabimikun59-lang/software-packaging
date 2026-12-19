@@ -1,0 +1,11 @@
+
+> packaging-demo-app@1.0.0 build
+> node build.js
+
+Build complete: dist/ created
+package-lock.json
+package.json
+src
+
+dist/src:
+server.js
