@@ -1,0 +1,9 @@
+
+> packaging-demo-app@1.1.0 build
+> npm test && node build.js && node checksum.js
+
+npm error Missing script: "test"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /Users/mac/.npm/_logs/2026-12-19T00_22_44_565Z-debug-0.log
