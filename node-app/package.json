@@ -6,7 +6,8 @@
   "scripts": {
     "start:dev": "NODE_ENV=development node src/server.js",
     "start:staging": "NODE_ENV=staging node src/server.js",
-    "build": "node build.js"
+    "build": "npm test && node build.js && node checksum.js",
+    "verify": "node verify.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
